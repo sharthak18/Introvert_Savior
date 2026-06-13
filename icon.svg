@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100" fill="#0a0a1a"/>
+  <defs>
+    <radialGradient id="g" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="256" fill="url(#g)"/>
+  <circle cx="256" cy="256" r="160" fill="none" stroke="url(#lg)" stroke-width="2" opacity="0.4"/>
+  <circle cx="256" cy="256" r="120" fill="none" stroke="url(#lg)" stroke-width="1.5" opacity="0.25"/>
+  <!-- Headphones icon -->
+  <path d="M256 130 C185 130 128 187 128 258 L128 310 C128 322 138 332 150 332 L176 332 C188 332 198 322 198 310 L198 270 C198 258 188 248 176 248 L152 248 L152 258 C152 200 198 154 256 154 C314 154 360 200 360 258 L360 248 L336 248 C324 248 314 258 314 270 L314 310 C314 322 324 332 336 332 L362 332 C374 332 384 322 384 310 L384 258 C384 187 327 130 256 130 Z" 
+        fill="url(#lg)" opacity="0.9"/>
+</svg>
