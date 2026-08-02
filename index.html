@@ -50,7 +50,7 @@
   <!-- ═══════════════ HOME SCREEN ═══════════════ -->
   <div id="screen-home" class="screen" role="main">
     <!-- No speech support warning -->
-    <div class="no-speech-banner hidden" id="no-speech-banner">
+    <div class="no-speech-banner hidden" id="no-speech-banner-home">
       🔇 Voice not supported — text mode active. Try Chrome on Android for audio.
     </div>
 
@@ -104,7 +104,7 @@
 
   <!-- ═══════════════ CALL SCREEN ═══════════════ -->
   <div id="screen-call" class="screen call-screen" role="main" aria-live="polite" aria-label="Active call">
-    <div class="no-speech-banner hidden" id="no-speech-banner" style="position:absolute;top:0;left:0;right:0;z-index:10;border-radius:0;font-size:12px;padding:8px 16px;"></div>
+    <div class="no-speech-banner hidden" id="no-speech-banner-call" style="position:absolute;top:0;left:0;right:0;z-index:10;border-radius:0;font-size:12px;padding:8px 16px;"></div>
     <div class="call-bg-blob"></div>
     <div class="call-top-info">
       <div class="call-status-badge" id="call-status-badge">
@@ -247,6 +247,6 @@
   </div>
 
   <script src="conversations.js"></script>
-  <script src="app2.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

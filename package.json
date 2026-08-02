@@ -1,18 +1,29 @@
 {
   "name": "introvert_savior",
   "version": "1.0.0",
-  "description": "",
-  "main": "app.js",
+  "description": "Ease — a calming phone call simulator for introverts",
+  "main": "www/index.html",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node scripts/build-www.js",
+    "clean": "rm -rf www",
+    "dev": "node scripts/build-www.js && npx --yes serve www -p 8080",
+    "start": "npm run build && npx --yes serve www -p 8080",
+    "cap:sync": "npm run build && npx cap sync",
+    "android": "npm run cap:sync && npx cap open android",
+    "android:run": "npm run cap:sync && npx cap run android"
   },
-  "keywords": [],
+  "keywords": [
+    "introvert",
+    "pwa",
+    "wellness",
+    "capacitor"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@capacitor/android": "^8.3.4",
-    "@capacitor/cli": "^8.3.4",
-    "@capacitor/core": "^8.3.4"
+    "@capacitor/android": "^8.4.2",
+    "@capacitor/cli": "^8.4.2",
+    "@capacitor/core": "^8.4.2"
   }
 }

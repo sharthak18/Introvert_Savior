@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Ease — A calming phone call simulator for introverts. Pick a topic, start a call, and let friendly conversation ease your mind in public.">
+  <meta name="theme-color" content="#08081a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ease">
+  <title>Ease — Your Pocket Companion</title>
+
+  <link rel="manifest" href="public/manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/tokens.css">
+  <link rel="stylesheet" href="style/base.css">
+  <link rel="stylesheet" href="style/screens.css">
+  <link rel="stylesheet" href="style/motion.css">
+</head>
+<body>
+
+  <!-- ═══════════════ SPLASH SCREEN ═══════════════ -->
+  <div id="screen-splash" class="screen active" role="main" aria-label="Loading">
+    <div class="splash-bg"></div>
+    <div class="splash-content">
+      <div class="splash-logo">
+        <div class="logo-ring r1"></div>
+        <div class="logo-ring r2"></div>
+        <span class="logo-icon">🎧</span>
+      </div>
+      <h1 class="splash-title">Ease</h1>
+      <p class="splash-tagline">Your pocket companion</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════ LANGUAGE SELECTION SCREEN ═══════════════ -->
+  <div id="screen-language" class="screen" role="main" aria-label="Language selection">
+    <div class="lang-screen-header">
+      <div class="splash-logo small">
+        <span class="logo-icon small">🎧</span>
+      </div>
+      <h2 class="lang-screen-title">Choose Your Language</h2>
+      <p class="lang-screen-sub">You can change this anytime</p>
+    </div>
+    <div class="lang-grid" id="lang-grid" role="listbox" aria-label="Available languages">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- ═══════════════ HOME SCREEN ═══════════════ -->
+  <div id="screen-home" class="screen" role="main">
+    <header class="home-header">
+      <div class="header-brand">
+        <h1 class="app-name-home">Ease</h1>
+        <p class="home-tagline" id="home-tagline">Ready to take a walk?</p>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-change-lang" aria-label="Change language" title="Change Language">
+          <span id="current-lang-flag">🌐</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="search-wrap">
+      <span class="search-icon-svg" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </span>
+      <input type="search" id="search-input" class="search-input" placeholder="Search topics..." autocomplete="off" aria-label="Search topics">
+      <button class="search-clear hidden" id="search-clear" aria-label="Clear search">✕</button>
+    </div>
+
+    <div class="topics-section">
+      <div class="section-label" id="label-builtin">Built-in Topics</div>
+      <div class="topics-grid" id="topics-grid" role="list" aria-label="Topic cards"></div>
+    </div>
+
+    <div class="topics-section" id="custom-section" style="display:none">
+      <div class="section-label" id="label-custom">My Topics</div>
+      <div class="topics-grid" id="custom-topics-grid" role="list" aria-label="Custom topic cards"></div>
+    </div>
+
+    <div class="add-topic-wrap">
+      <button class="add-topic-btn" id="btn-add-topic" aria-label="Add your own topic">
+        <span class="add-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </span>
+        <span id="add-topic-label">Add Your Topic</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ CALL SCREEN ═══════════════ -->
+  <div id="screen-call" class="screen call-screen" role="main" aria-live="polite" aria-label="Active call">
+    <div class="call-bg-blob"></div>
+
+    <div class="call-top-info">
+      <div class="call-status-badge" id="call-status-badge">
+        <span class="status-dot"></span>
+        <span id="call-status-text">Connecting</span>
+      </div>
+      <div class="mic-state hidden" id="mic-state" aria-live="polite">🎙️ Listening</div>
+    </div>
+
+    <div class="call-center">
+      <div class="call-avatar-wrap" id="call-avatar-wrap">
+        <div class="avatar-pulse-ring r1"></div>
+        <div class="avatar-pulse-ring r2"></div>
+        <div class="call-avatar" id="call-avatar">
+          <span id="avatar-emoji">👤</span>
+        </div>
+      </div>
+      <h2 class="call-name" id="call-name">Friend</h2>
+      <p class="call-subtitle">via Ease</p>
+      <div class="call-timer" id="call-timer" aria-label="Call duration">0:00</div>
+    </div>
+
+    <div class="call-transcript-area">
+      <div class="transcript-box" id="transcript-box" aria-live="polite">
+        <span class="transcript-placeholder">Connecting...</span>
+      </div>
+      <div class="sound-wave-wrap">
+        <div class="sound-wave idle" id="sound-wave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="call-controls">
+      <button class="ctrl-btn" id="btn-mute" aria-label="Mute call" aria-pressed="false">
+        <span class="ctrl-icon" id="mute-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+        </span>
+        <span class="ctrl-label" id="mute-label">Mute</span>
+      </button>
+
+      <button class="call-end-btn" id="btn-end-call" aria-label="End call">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white" stroke="none">
+          <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+        </svg>
+      </button>
+
+      <button class="ctrl-btn" id="btn-speaker" aria-label="Toggle speaker" aria-pressed="false">
+        <span class="ctrl-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+        </span>
+        <span class="ctrl-label">Speaker</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ POST-CALL SCREEN ═══════════════ -->
+  <div id="screen-postcall" class="screen postcall-screen" role="main" aria-label="Call ended">
+    <div class="postcall-content">
+      <div class="postcall-icon" aria-hidden="true">✨</div>
+      <h2 class="postcall-title" id="postcall-title">That was lovely!</h2>
+      <p class="postcall-msg" id="postcall-msg">Hope you're feeling a bit more at ease out there. You've got this. 💙</p>
+
+      <div class="postcall-stats" role="group" aria-label="Call statistics">
+        <div class="stat-item">
+          <span class="stat-val" id="stat-duration">—</span>
+          <span class="stat-key" id="stat-dur-label">Duration</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-val" id="stat-topic-name">—</span>
+          <span class="stat-key" id="stat-top-label">Topic</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="btn-call-again">Call Again</button>
+      <button class="btn-secondary" id="btn-back-home">Back to Topics</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MODAL: ADD TOPIC ═══════════════ -->
+  <div id="modal-add-topic" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-add-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-add-title">Add Your Topic</h3>
+        <button class="modal-close-btn" id="btn-close-add-modal" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label" for="input-topic-name">Topic Name</label>
+        <input type="text" id="input-topic-name" class="form-input" placeholder="e.g. My Daily Routine" maxlength="40" autocomplete="off">
+
+        <label class="form-label" for="input-persona-name">Caller's Name</label>
+        <input type="text" id="input-persona-name" class="form-input" placeholder="e.g. Alex" maxlength="20" autocomplete="off">
+
+        <label class="form-label">Pick an Icon</label>
+        <div class="emoji-picker" id="emoji-picker" role="group" aria-label="Icon options"></div>
+
+        <label class="form-label">Color</label>
+        <div class="color-picker" id="color-picker" role="group" aria-label="Color options"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary modal-btn" id="btn-cancel-topic">Cancel</button>
+        <button class="btn-primary modal-btn" id="btn-save-topic">Add Topic</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MODAL: LANGUAGE PICKER ═══════════════ -->
+  <div id="modal-language" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-lang-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-lang-title">Language</h3>
+        <button class="modal-close-btn" id="btn-close-lang-modal" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="lang-options-grid" id="lang-options-grid" role="listbox" aria-label="Language options"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Module loader -->
+  <script type="module" src="scripts/main.js"></script>
+</body>
+</html>

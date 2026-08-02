@@ -1,11 +1,13 @@
-const CACHE_NAME = 'ease-v2.1';
+const CACHE_NAME = 'ease-v3';
 const ASSETS_TO_CACHE = [
   './index.html',
   './style.css',
-  './app2.js',
+  './app.js',
   './conversations.js',
   './manifest.json',
   './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
   'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap',
 ];
 

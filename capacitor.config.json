@@ -1,0 +1,11 @@
+{
+  "appId": "com.introvertsavior.ease",
+  "appName": "Ease",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

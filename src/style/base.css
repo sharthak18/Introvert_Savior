@@ -1,0 +1,140 @@
+/* ═══════════════════════════════════════════
+   EASE — BASE / RESET
+   ═══════════════════════════════════════════ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background: var(--bg-deep);
+  color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Accessibility — focus visible ──────────────────────── */
+
+/* Keyboard-only focus rings (skip on mouse/touch). */
+:focus { outline: none; }
+:focus-visible {
+  outline: 3px solid var(--purple-light);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* All interactive elements get keyboard nav. */
+button, [role="button"], [tabindex="0"], input, select, textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Tap targets ≥44px (Apple HIG / WCAG 2.5.5) */
+button { min-height: 44px; min-width: 44px; }
+
+/* ── Visually hidden but accessible to screen readers ── */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Common helpers ──────────────────────────────────── */
+
+.hidden { display: none !important; }
+
+/* Error shake (used by form validation). */
+.error {
+  animation: shake 0.4s ease;
+  border-color: var(--red) !important;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  75%      { transform: translateX(6px); }
+}
+
+/* ── New components introduced in Phase 2 ────────────── */
+
+/* Mic state indicator (small pill on call screen) */
+.mic-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  margin-top: 10px;
+  background: rgba(16,185,129,0.12);
+  border: 1px solid rgba(16,185,129,0.4);
+  color: var(--green);
+  font-size: var(--fs-xs);
+  border-radius: var(--r-full);
+  animation: micPulse 2s ease-in-out infinite;
+}
+.mic-state.active {
+  background: rgba(16,185,129,0.18);
+}
+@keyframes micPulse {
+  0%, 100% { opacity: 0.7; }
+  50%      { opacity: 1; }
+}
+
+/* Sound wave — driven by callPhase class. */
+.sound-wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 28px;
+}
+.sound-wave span {
+  width: 3px;
+  height: 6px;
+  background: var(--text-3);
+  border-radius: 2px;
+  transition: height var(--t-fast), background var(--t-fast);
+}
+.sound-wave.idle span { height: 4px; }
+.sound-wave.listening span {
+  background: var(--state-listening);
+  animation: waveBounce 1.2s ease-in-out infinite;
+}
+.sound-wave.speaking span {
+  background: var(--state-speaking);
+  animation: waveBounce 0.8s ease-in-out infinite;
+}
+.sound-wave.speaking span:nth-child(2n)   { animation-delay: 0.15s; }
+.sound-wave.speaking span:nth-child(3n)   { animation-delay: 0.30s; }
+.sound-wave.listening span:nth-child(2n)   { animation-delay: 0.20s; }
+.sound-wave.listening span:nth-child(3n)   { animation-delay: 0.40s; }
+@keyframes waveBounce {
+  0%, 100% { height: 4px; }
+  50%      { height: 18px; }
+}
+
+/* Transcript line — fade-in for each new line. */
+.transcript-line {
+  font-size: var(--fs-md);
+  line-height: var(--lh-base);
+  color: var(--text-1);
+  font-weight: 400;
+  animation: fadeIn 280ms ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

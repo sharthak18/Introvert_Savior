@@ -23,6 +23,9 @@ const state = {
   progressTimer: null,
 };
 
+// Global audio element to bypass strict autoplay policies
+window._activeAudio = new Audio();
+
 // ──── EMOJI & COLOR OPTIONS ────
 const EMOJI_OPTIONS = [
   '💬','🌟','🎯','🚀','💡','🌈','🏠','🌸','⚡','🔥',
@@ -176,7 +179,7 @@ function renderHome() {
 
   // Speech support is now based on HTML5 Audio (Google TTS)
   if (typeof Audio === 'undefined') {
-    document.getElementById('no-speech-banner').classList.remove('hidden');
+    document.getElementById('no-speech-banner-home').classList.remove('hidden');
   }
 }
 
@@ -261,8 +264,8 @@ function renderCustomGrid() {
 // CALL ENGINE
 // ═══════════════════════════════════════
 function startCall(topic, isCustom) {
-  // Unlock audio context by playing a silent audio string
-  window._activeAudio = new Audio('data:audio/mp3;base64,//OExAAAAANIAAAAAExBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq');
+  // Unlock audio context by playing a silent audio string on the blessed element
+  window._activeAudio.src = 'data:audio/mp3;base64,//OExAAAAANIAAAAAExBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';
   window._activeAudio.volume = 0.01;
   window._activeAudio.play().catch(()=>{});
 
@@ -283,6 +286,10 @@ function startCall(topic, isCustom) {
   document.getElementById('call-status-text').textContent =
     LANGUAGES[state.lang]?.ui.connecting || 'Connecting';
   setTranscript('connecting');
+
+  const callBanner = document.getElementById('no-speech-banner-call');
+  callBanner.textContent = '🔇 Voice not supported — text mode active.';
+  callBanner.classList.add('hidden');
 
   // Theme call screen with topic color
   const callScreen = document.getElementById('screen-call');
@@ -350,8 +357,8 @@ function connectCall() {
 }
 
 function showNoVoiceBanner() {
-  const banner = document.getElementById('no-speech-banner');
-  banner.textContent = '🔇 Voice blocked — text mode active. In Brave: go to brave://settings/privacy and allow speech.';
+  const banner = document.getElementById('no-speech-banner-call');
+  banner.textContent = '🔇 Voice unavailable — text mode active. Check your connection or try again later.';
   banner.classList.remove('hidden');
 }
 
@@ -391,9 +398,8 @@ function speakLine(text, listenDuration) {
   const langCode = langData.code.split('-')[0];
   const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=${langCode}&q=${encodeURIComponent(text)}`;
   
-  const audio = new Audio(url);
-  window._activeAudio = audio;
-  audio.volume = 1.0;
+  window._activeAudio.src = url;
+  window._activeAudio.volume = 1.0;
 
   let speechStarted = false;
   const readTime = estimateReadTime(text);
@@ -417,20 +423,20 @@ function speakLine(text, listenDuration) {
     }
   }, readTime + 6000);
 
-  audio.onplay = () => {
+  window._activeAudio.onplay = () => {
     speechStarted = true;
     clearTimeout(startWatchdog);
     setWave('active');
   };
 
-  audio.onended = () => {
+  window._activeAudio.onended = () => {
     clearTimeout(endWatchdog);
     clearTimeout(startWatchdog);
     if (!state.isCallActive) return;
     afterSpeech(listenDuration);
   };
 
-  audio.onerror = () => {
+  window._activeAudio.onerror = () => {
     clearTimeout(endWatchdog);
     clearTimeout(startWatchdog);
     if (!state.isCallActive) return;
@@ -441,8 +447,8 @@ function speakLine(text, listenDuration) {
     textOnlyMode(text, listenDuration);
   };
 
-  audio.play().catch(e => {
-    audio.onerror();
+  window._activeAudio.play().catch(e => {
+    window._activeAudio.onerror();
   });
 }
 

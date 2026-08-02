@@ -1,0 +1,29 @@
+{
+  "name": "Ease — Your Pocket Companion",
+  "short_name": "Ease",
+  "description": "A calming phone call simulator for introverts. Pick a topic, start a call, and let a friendly voice ease your mind in public.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08081a",
+  "theme_color": "#7c3aed",
+  "orientation": "portrait-primary",
+  "lang": "en",
+  "dir": "auto",
+  "categories": ["lifestyle", "health", "utilities"],
+  "icons": [
+    { "src": "icon.svg",     "sizes": "any",     "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png",     "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png",     "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Start a call",
+      "short_name": "Call",
+      "url": "./index.html#call",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
+  "prefer_related_applications": false,
+  "edge_side_panel": { "preferred_width": 480 }
+}

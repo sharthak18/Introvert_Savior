@@ -1,0 +1,56 @@
+/* ═══════════════════════════════════════════
+   EASE — MOTION
+   All animation policies live here.
+   Honors user preferences (reduced motion, contrast).
+   ═══════════════════════════════════════════ */
+
+/* ── Reduced motion — disable non-essential animations ── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* But preserve opacity transitions for screen changes (functional). */
+  .screen {
+    transition: opacity 0.01s linear !important;
+  }
+}
+
+/* ── In-app opt-out for reduced motion (toggle in settings) ── */
+/* Toggled by adding `.reduced-motion` to <html>. */
+html.reduced-motion *, html.reduced-motion *::before, html.reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* ── Splash ring breathing — slow, calming ────────────── */
+
+@keyframes ringBreath {
+  0%, 100% { transform: scale(1);    opacity: 0.5; }
+  50%      { transform: scale(1.04); opacity: 0.9; }
+}
+
+/* ── Avatar pulse rings (call screen) ─────────────────── */
+
+@keyframes pulseRing {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(1.6); opacity: 0;   }
+}
+
+/* ── Wave bounce (defined here so motion.css owns it) ─── */
+
+@keyframes waveBounce {
+  0%, 100% { height: 4px; }
+  50%      { height: 18px; }
+}
+
+/* ── Fade in/out for transcript lines ─────────────────── */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
